@@ -1,42 +1,702 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aissatou Ba | Étudiante en informatique</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Aissatou Ba | Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-  body { margin: 0; font-family: 'Playfair Display', serif; line-height: 1.6; background: #ffffff; color: #333; display: flex; flex-wrap: wrap; }
-  aside { flex: 1 1 280px; background: #fce8ef; color: #7a1f45; padding: 48px 32px; min-height: 40vh; }
-  h1 { font-size: 64px; line-height: 1; margin: 0 0 24px; }
-  main { flex: 2 1 360px; padding: 48px 32px; max-width: 640px; }
-  h2 { color: #c2356a; font-size: 28px; margin: 0 0 8px; }
-  section { border-bottom: 1px solid #eeeeee; padding-bottom: 28px; margin-bottom: 28px; }
-  a { color: #c2356a; }
-  aside a { color: #7a1f45; font-weight: 700; }
+:root {
+    --burgundy: #800b32;
+    --dark: #3b071e;
+    --pink: #f2cbd7;
+    --light-pink: #f9e8ed;
+    --cream: #fff9f7;
+    --text: #321421;
+    --muted: #806c75;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Manrope', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* NAVIGATION */
+
+header {
+    min-height: 76px;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,249,247,0.97);
+    border-bottom: 1px solid #f0dce3;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 25px;
+    color: var(--burgundy);
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--burgundy);
+}
+
+.github-link {
+    border: 1px solid var(--burgundy);
+    padding: 8px 17px;
+    border-radius: 25px;
+    color: var(--burgundy);
+}
+
+/* ACCUEIL */
+
+.hero {
+    min-height: 410px;
+    padding: 55px 10%;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+    gap: 35px;
+    background: linear-gradient(
+        110deg,
+        #fff9f7 0%,
+        #f8e2e9 48%,
+        #800b32 100%
+    );
+    overflow: hidden;
+}
+
+.tag {
+    display: inline-block;
+    background: var(--pink);
+    color: var(--dark);
+    border-radius: 25px;
+    padding: 6px 15px;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 17px;
+}
+
+.hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(45px, 6vw, 72px);
+    line-height: 1.05;
+    color: var(--dark);
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: var(--burgundy);
+}
+
+.hero h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 14px;
+    color: #59404a;
+    max-width: 480px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--burgundy);
+    color: white;
+    text-decoration: none;
+    padding: 12px 23px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: var(--dark);
+    transform: translateY(-3px);
+}
+
+/* ILLUSTRATION ORDINATEUR ET CYBERSECURITE */
+
+.illustration {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 300px;
+}
+
+.illustration svg {
+    width: 100%;
+    max-width: 510px;
+    height: auto;
+}
+
+/* SECTIONS */
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 55px 30px;
+}
+
+.section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 34px;
+    font-weight: 400;
+    color: var(--dark);
+    margin-bottom: 12px;
+}
+
+.section-text {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* PRESENTATION ET COMPETENCES */
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.about {
+    padding-right: 30px;
+    border-right: 1px solid #e9bdca;
+}
+
+.about p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.skill-card {
+    background: var(--light-pink);
+    border-radius: 15px;
+    padding: 22px 15px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-4px);
+}
+
+.skill-icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.skill-card h3 {
+    font-size: 17px;
+    color: var(--dark);
+}
+
+.skill-card strong {
+    font-size: 12px;
+    color: var(--burgundy);
+}
+
+.skill-card p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 7px;
+}
+
+/* PROJETS */
+
+.projects {
+    border-top: 1px solid #f0dce3;
+    border-bottom: 1px solid #f0dce3;
+}
+
+.project-card {
+    background: #f9e8ed;
+    border-radius: 15px;
+    padding: 25px;
+    margin-top: 20px;
+    max-width: 600px;
+}
+
+.project-card h3 {
+    font-size: 17px;
+    color: var(--burgundy);
+    margin-bottom: 8px;
+}
+
+.project-card p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* CONTACT */
+
+.contact {
+    background: linear-gradient(120deg, #72082b, #40051d);
+    color: white;
+    padding: 35px;
+    border-radius: 20px;
+    text-align: left;
+}
+
+.contact h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    font-weight: 400;
+    margin-bottom: 8px;
+}
+
+.contact p {
+    font-size: 14px;
+    color: #f3dce5;
+    margin-bottom: 20px;
+}
+
+.contact .btn {
+    background: white;
+    color: var(--burgundy);
+}
+
+.contact .btn:hover {
+    background: var(--pink);
+}
+
+/* FOOTER */
+
+footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 25px;
+    border-top: 1px solid #f0dce3;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 65px 8%;
+        text-align: center;
+    }
+
+    .hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .illustration {
+        min-height: 200px;
+    }
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .about {
+        border-right: none;
+        padding-right: 0;
+        border-bottom: 1px solid #e9bdca;
+        padding-bottom: 30px;
+    }
+}
+
+@media(max-width: 480px) {
+    .logo {
+        font-size: 23px;
+    }
+
+    nav {
+        gap: 11px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .container {
+        padding: 45px 20px;
+    }
+
+    .contact {
+        padding: 25px;
+    }
+}
 </style>
 </head>
+
 <body>
-<aside>
-  <h1>Aissatou<br>Ba</h1>
-  <p>Étudiante en informatique à l’ESP</p>
-  <p><a href="https://github.com/coumbelba11-rgb">Mon GitHub</a></p>
-</aside>
+
+<!-- NAVIGATION -->
+
+<header>
+    <a href="#accueil" class="logo">Aissatou Ba.</a>
+
+    <nav>
+        <a href="#accueil">Accueil</a>
+        <a href="#apropos">À propos</a>
+        <a href="#competences">Compétences</a>
+        <a href="#projets">Projets</a>
+        <a href="#contact">Contact</a>
+        <a href="https://github.com/coumbelba11-rgb"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="github-link">Mon GitHub</a>
+    </nav>
+</header>
+
 <main>
-  <section>
-    <h2>À propos de moi</h2>
-    <p>Curieuse et motivée, j’apprends l’informatique en pratiquant. Ce site rassemble mes compétences et mes projets.</p>
-  </section>
-  <section>
-    <h2>Mes compétences</h2>
-    <p>HTML (débutante), GitHub.</p>
-  </section>
-  <section>
-    <h2>Mes projets</h2>
-    <p>Créer des sites web clairs et utiles.</p>
-   <p>Devenir développeuse web.</p>
-   <p>Continuer à apprendre à l'ESP et réaliser mes premiéres applications.</p>
-  </section>
+
+<!-- ACCUEIL -->
+
+<section class="hero" id="accueil">
+
+    <div>
+        <span class="tag">✦ Bienvenue sur mon portfolio ✨</span>
+
+        <h1>
+            Bonjour, je suis<br>
+            <span>Aissatou Ba.</span>
+        </h1>
+
+        <h3>Étudiante en informatique à l'ESP</h3>
+
+        <p>
+            Passionnée par le développement web,
+            la cybersécurité et les nouvelles technologies.
+            Je suis toujours motivée à apprendre et à progresser.
+        </p>
+
+        <a href="#apropos" class="btn">
+            ↓ Découvrir mon profil
+        </a>
+    </div>
+
+    <!-- Illustration sans photo personnelle -->
+
+    <div class="illustration">
+
+        <svg viewBox="0 0 520 330"
+             xmlns="http://www.w3.org/2000/svg"
+             role="img"
+             aria-label="Illustration d'un ordinateur et d'un bouclier symbolisant la cybersécurité">
+
+            <defs>
+                <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#33051b"/>
+                    <stop offset="100%" stop-color="#850d3b"/>
+                </linearGradient>
+
+                <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f5bdcf"/>
+                    <stop offset="100%" stop-color="#a72b56"/>
+                </linearGradient>
+            </defs>
+
+            <!-- Fond décoratif -->
+
+            <circle cx="270" cy="150" r="135"
+                    fill="#ffffff" opacity="0.12"/>
+
+            <path d="M15 95 H100 L130 120 H185"
+                  stroke="#f7c5d5" stroke-width="3"
+                  fill="none"/>
+
+            <path d="M20 125 H95 L120 145 H185"
+                  stroke="#f7c5d5" stroke-width="3"
+                  fill="none"/>
+
+            <path d="M340 75 H425 L455 45"
+                  stroke="#f7c5d5" stroke-width="3"
+                  fill="none"/>
+
+            <path d="M350 245 H430 L460 275"
+                  stroke="#f7c5d5" stroke-width="3"
+                  fill="none"/>
+
+            <!-- Ordinateur -->
+
+            <rect x="105" y="92" width="255" height="155"
+                  rx="12" fill="#260516"
+                  stroke="#e9a4bb" stroke-width="4"/>
+
+            <rect x="117" y="104" width="231" height="130"
+                  rx="5" fill="url(#screen)"/>
+
+            <text x="230" y="181"
+                  font-size="43"
+                  fill="#f7dce5"
+                  text-anchor="middle"
+                  font-family="monospace">&lt;/&gt;</text>
+
+            <path d="M80 247 H385 L425 275 H45 Z"
+                  fill="#570b2a"
+                  stroke="#e9a4bb" stroke-width="3"/>
+
+            <path d="M190 252 H280"
+                  stroke="#d58aa5"
+                  stroke-width="4"
+                  stroke-linecap="round"/>
+
+            <!-- Bouclier -->
+
+            <path d="M365 55
+                     L445 85
+                     L440 155
+                     Q430 210 365 250
+                     Q300 210 290 155
+                     L285 85 Z"
+                  fill="url(#shield)"
+                  stroke="#fff0f4"
+                  stroke-width="6"/>
+
+            <path d="M365 70
+                     L428 94
+                     L423 153
+                     Q415 194 365 226
+                     Q315 194 307 153
+                     L302 94 Z"
+                  fill="#680a30"/>
+
+            <!-- Cadenas -->
+
+            <rect x="338" y="132" width="54" height="48"
+                  rx="8" fill="#f9e6ed"/>
+
+            <path d="M348 132 V113
+                     A17 17 0 0 1 382 113 V132"
+                  stroke="#f9e6ed"
+                  stroke-width="10"
+                  fill="none"/>
+
+            <circle cx="365" cy="151" r="6" fill="#680a30"/>
+
+            <path d="M365 153 V165"
+                  stroke="#680a30"
+                  stroke-width="5"
+                  stroke-linecap="round"/>
+
+            <!-- Etoiles -->
+
+            <path d="M75 45 L80 58 L93 63 L80 68 L75 81 L70 68 L57 63 L70 58 Z"
+                  fill="#fff0f4"/>
+
+            <path d="M470 165 L474 176 L485 180 L474 184 L470 195 L466 184 L455 180 L466 176 Z"
+                  fill="#fff0f4"/>
+
+            <circle cx="45" cy="210" r="5" fill="#f6c2d2"/>
+            <circle cx="475" cy="90" r="5" fill="#f6c2d2"/>
+
+        </svg>
+
+    </div>
+
+</section>
+
+<!-- A PROPOS ET COMPETENCES -->
+
+<section id="apropos">
+<div class="container">
+
+    <div class="profile-grid">
+
+        <div class="about">
+            <span class="tag">♟ À propos de moi</span>
+
+            <h2 class="section-title">À propos de moi</h2>
+
+            <p>
+                Je suis Aissatou Ba, étudiante en informatique
+                à l'École Supérieure Polytechnique (ESP).
+                Curieuse et motivée, j'aime découvrir le monde
+                de l'informatique et apprendre de nouvelles choses.
+            </p>
+
+            <p>
+                Je porte un intérêt particulier au développement
+                web et à la cybersécurité.
+            </p>
+        </div>
+
+        <div id="competences">
+
+            <span class="tag">★ Mes compétences</span>
+
+            <h2 class="section-title">Mes compétences</h2>
+
+            <div class="skills-grid">
+
+                <div class="skill-card">
+                    <div class="skill-icon">🌐</div>
+                    <h3>HTML</h3>
+                    <strong>(Débutante)</strong>
+                    <p>
+                        Création et structuration
+                        de pages web.
+                    </p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">⌘</div>
+                    <h3>GitHub</h3>
+                    <p>
+                        Utilisation de GitHub
+                        pour partager mes travaux.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- PROJETS -->
+
+<section class="projects" id="projets">
+<div class="container">
+
+    <span class="tag">🚀 Mes projets et objectifs</span>
+
+    <h2 class="section-title">Mes projets</h2>
+
+    <div class="project-card">
+
+        <p>
+            Je souhaite créer mes premiers sites web,
+            réaliser des applications et continuer à apprendre
+            à l'ESP. Je compte également approfondir mes
+            connaissances en cybersécurité.
+        </p>
+
+    </div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="container">
+
+    <div class="contact">
+
+        <h2>✉ Me contacter</h2>
+
+        <p>
+            N'hésitez pas à découvrir mon profil et mes travaux.
+        </p>
+
+        <a href="https://github.com/coumbelba11-rgb"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn">
+            Visiter mon GitHub →
+        </a>
+
+    </div>
+
+</div>
+</section>
+
 </main>
+
+<!-- PIED DE PAGE -->
+
+<footer>
+    © 2026 Aissatou Ba. Tous droits réservés. ♥
+</footer>
+
 </body>
 </html>
+
+Pour publier sur GitHub
+1. Ouvre ton dépôt GitHub.
+2. Clique sur index.html.
+3. Clique sur le crayon pour modifier le fichier.
+4. Remplace l'ancien code par celui-ci.
+5. Clique sur Commit changes.
+Ton portfolio conservera ton identité, sans photo, avec le nouveau thème bordeaux.
+
+Petite précision : l'illustration de l'ordinateur et du bouclier est intégrée directement au code, donc tu n'as pas besoin de télécharger une image supplémentaire. ❤️
+est ce la page rouge bordeaux
+Ouiii ! ❤️ Le code que je viens de te donner utilise bien le rouge bordeaux, comme dans l'image 2.
+
+Les couleurs principales sont :
+- 🍷 Bordeaux foncé : #800b32
+- Bordeaux profond : #3b071e
+- Rose poudré : #f2cbd7
+- Blanc crème : #fff9f7
+Le bordeaux apparaît surtout dans la bannière d'accueil, les titres, les boutons et le bloc contact. Le fond général reste crème et rose très clair pour conserver l'élégance de l'image 2.
+
+Donc oui, c'est bien la version bordeaux, et non la version mauve. ❤️
